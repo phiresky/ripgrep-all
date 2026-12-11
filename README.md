@@ -31,6 +31,9 @@ demo/
 
 ## Integration with fzf
 
+Run `rga-fzf [QUERY]` to start an interactive search, optionally with an initial query.
+Use `rga-fzf --help` or `rga-fzf-open --help` to see usage without starting fzf or opening a file.
+
 ![rga-fzf](doc/rga-fzf.gif)
 
 See [the wiki](https://github.com/phiresky/ripgrep-all/wiki/fzf-Integration) for instructions of integrating rga with fzf.

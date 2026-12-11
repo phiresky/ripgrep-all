@@ -8,7 +8,15 @@ fn main() -> anyhow::Result<()> {
     env_logger::init();
     let mut args = std::env::args().skip(1);
     let query = args.next().context("no query")?;
-    let fname = args.next().context("no filename")?;
+    let fname = match args.next() {
+        None if query == "-h" || query == "--help" => {
+            println!(
+                "Usage: rga-fzf-open <QUERY> <FILE>\n\nOpen the selected file. For PDFs, use QUERY to search within the file when Evince is available."
+            );
+            return Ok(());
+        }
+        fname => fname.context("no filename")?,
+    };
     // let instance_id = std::env::var("RGA_FZF_INSTANCE").unwrap_or("unk".to_string());
 
     if fname.ends_with(".pdf") {
