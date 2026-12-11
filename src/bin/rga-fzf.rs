@@ -9,6 +9,12 @@ use std::process::{Command, Stdio};
 fn main() -> anyhow::Result<()> {
     env_logger::init();
     let mut passthrough_args: Vec<String> = std::env::args().skip(1).collect();
+    if matches!(passthrough_args.as_slice(), [arg] if arg == "-h" || arg == "--help") {
+        println!(
+            "Usage: rga-fzf [QUERY]\n\nSearch files interactively with rga and fzf.\nQUERY optionally sets the initial search."
+        );
+        return Ok(());
+    }
     let inx = passthrough_args.iter().position(|e| !e.starts_with('-'));
     let initial_query = if let Some(inx) = inx {
         passthrough_args.remove(inx)
