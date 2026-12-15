@@ -12,6 +12,8 @@ For more detail, see this introductory blogpost: https://phiresky.github.io/blog
 
 rga will recursively descend into archives and match text in every file type it knows.
 
+When you search an archive with `--line-number`, the number refers to the combined text that rga passes to ripgrep, not to the line inside an individual archive member. The member path is shown before the matching text. To get line numbers within a plain-text member, extract it and search that file directly with `rg --line-number`.
+
 Here is an [example directory](https://github.com/phiresky/ripgrep-all/tree/master/exampledir/demo) with different file types:
 
 ```
