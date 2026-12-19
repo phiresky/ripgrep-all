@@ -56,6 +56,21 @@ fn list_adapters(args: RgaConfig) -> Result<()> {
     }
     Ok(())
 }
+
+// Keep --pre-glob case-insensitive for ASCII extensions without changing
+// the case sensitivity of the user's own --glob filters.
+fn extension_glob(ext: &str) -> String {
+    let mut glob = String::new();
+    for c in ext.chars() {
+        if c.is_ascii_alphabetic() {
+            glob.extend(['[', c.to_ascii_lowercase(), c.to_ascii_uppercase(), ']']);
+        } else {
+            glob.push(c);
+        }
+    }
+    glob
+}
+
 fn main() -> anyhow::Result<()> {
     // set debugging as early as possible
     if std::env::args().any(|e| e == "--debug") {
@@ -96,8 +111,8 @@ fn main() -> anyhow::Result<()> {
         let extensions = adapters
             .iter()
             .flat_map(|a| &a.metadata().fast_matchers)
-            .flat_map(|m| match m {
-                FastFileMatcher::FileExtension(ext) => vec![ext.clone(), ext.to_ascii_uppercase()],
+            .map(|m| match m {
+                FastFileMatcher::FileExtension(ext) => extension_glob(ext),
             })
             .collect::<Vec<_>>()
             .join(",");
@@ -157,4 +172,14 @@ fn add_exe_to_path() -> Result<()> {
     // TODO: Audit that the environment access only happens in single-threaded code.
     unsafe { env::set_var("PATH", new_path) };
     Ok(())
+}
+
+#[test]
+fn extension_globs_match_mixed_case() {
+    let pattern = glob::Pattern::new(&extension_glob("TaR.bz2")).unwrap();
+    assert!(pattern.matches("tar.bz2"));
+    assert!(pattern.matches("TAR.BZ2"));
+    assert!(pattern.matches("TaR.Bz2"));
+    assert!(!pattern.matches("tarXbz2"));
+    assert!(!pattern.matches("tar.bz2x"));
 }

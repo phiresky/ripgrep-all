@@ -18,7 +18,7 @@ static MIME_TYPES: &[&str] = &[
 lazy_static! {
     static ref METADATA: AdapterMeta = AdapterMeta {
         name: "decompress".to_owned(),
-        version: 1,
+        version: 2,
         description:
             "Reads compressed file as a stream and runs a different extractor on the contents."
                 .to_owned(),
@@ -86,7 +86,7 @@ fn get_inner_filename(filename: &Path) -> PathBuf {
         .file_stem()
         .expect("no filename given?")
         .to_string_lossy();
-    let new_extension = match extension.as_ref() {
+    let new_extension = match extension.to_ascii_lowercase().as_str() {
         "tgz" | "tbz" | "tbz2" => ".tar",
         _other => "",
     };
@@ -124,6 +124,8 @@ mod tests {
     fn test_inner_filename() {
         for (a, b) in &[
             ("hi/test.tgz", "hi/test.tar"),
+            ("hi/test.TgZ", "hi/test.tar"),
+            ("hi/test.TBZ2", "hi/test.tar"),
             ("hi/hello.gz", "hi/hello"),
             ("a/b/initramfs", "a/b/initramfs"),
             ("hi/test.tbz2", "hi/test.tar"),
