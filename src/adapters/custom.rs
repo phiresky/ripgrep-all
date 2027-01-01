@@ -135,7 +135,7 @@ lazy_static! {
         CustomAdapterConfig {
             name: "poppler".to_owned(),
             version: 1,
-            description: "Uses pdftotext (from poppler-utils) to extract plain text from PDF files"
+            description: "Uses pdftotext (from poppler-utils) to extract plain text from PDF files (disabled by default in favor of built-in pdfc; enable with --rga-adapters=+poppler)"
                 .to_owned(),
 
             extensions: strs(&["pdf"]),
@@ -143,7 +143,7 @@ lazy_static! {
 
             binary: "pdftotext".to_string(),
             args: strs(&["-", "-"]),
-            disabled_by_default: None,
+            disabled_by_default: Some(true),
             match_only_by_mime: None,
             output_path_hint: Some("${input_virtual_path}.txt.asciipagebreaks".into())
         }

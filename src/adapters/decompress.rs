@@ -161,10 +161,7 @@ mod tests {
             String::from_utf8(o)?,
             "PREFIX:Page 1: hello world
 PREFIX:Page 1: this is just a test.
-PREFIX:Page 1: 
 PREFIX:Page 1: 1
-PREFIX:Page 1: 
-PREFIX:Page 1: 
 "
         );
         Ok(())
