@@ -232,7 +232,7 @@ mod tests {
                 }
                 "short.pdf.txt" => {
                     assert_eq!(
-                        "PREFIX:Page 1: hello world\nPREFIX:Page 1: this is just a test.\nPREFIX:Page 1: \nPREFIX:Page 1: 1\nPREFIX:Page 1: \nPREFIX:Page 1: \n",
+                        "PREFIX:Page 1: hello world\nPREFIX:Page 1: this is just a test.\nPREFIX:Page 1: 1\n",
                         String::from_utf8(buf).unwrap_or("err".to_owned())
                     );
                 }

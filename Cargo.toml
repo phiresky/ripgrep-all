@@ -45,6 +45,8 @@ mime2ext = "0.1.54"
 open = "5"
 paste = "1.0.15"
 path-clean = "1.0.1"
+pdfc-core = "0.2.0"
+pdfc-text = "0.2.0"
 pretty-bytes = "0.2.2"
 regex = "1.13.1"
 rusqlite = {version = "0.40.2", features = ["vtab", "bundled"]}

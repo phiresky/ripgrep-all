@@ -128,16 +128,15 @@ Adapters:
   Runs: pandoc --from= --to=plain --wrap=none --markdown-headings=atx  
    Extensions: .epub, .odt, .docx, .fb2, .ipynb, .html, .htm
 
-- **poppler**
-  Uses pdftotext (from poppler-utils) to extract plain text from PDF files
-  Runs: pdftotext - -  
-   Extensions: .pdf  
-   Mime Types: application/pdf
-
 - **postprocpagebreaks**
   Adds the page number to each line for an input file that specifies page breaks as ascii page break character.
   Mainly to be used internally by the poppler adapter.  
    Extensions: .asciipagebreaks
+
+- **pdfc**
+  Extracts plain text from PDF files in-process using pdfc (pure Rust)  
+   Extensions: .pdf  
+   Mime Types: application/pdf
 
 - **ffmpeg**
   Uses ffmpeg to extract video metadata/chapters, subtitles, lyrics, and other metadata  
@@ -163,6 +162,12 @@ Adapters:
    Mime Types: application/x-sqlite3
 
 The following adapters are disabled by default, and can be enabled using '--rga-adapters=+foo,bar':
+
+- **poppler**
+  Uses pdftotext (from poppler-utils) to extract plain text from PDF files (disabled by default in favor of built-in pdfc; enable with --rga-adapters=+poppler)
+  Runs: pdftotext - -  
+   Extensions: .pdf  
+   Mime Types: application/pdf
 
 - **mail**
   Reads mailbox/mail files and runs extractors on the contents and attachments.  
